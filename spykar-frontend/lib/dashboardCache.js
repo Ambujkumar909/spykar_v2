@@ -234,6 +234,10 @@ export function clearCached(key) {
     }
   } else {
     CACHE.clear();
+    INFLIGHT.clear();
+    // Drop queued idle-time writes too, or one could put data back on disk
+    // right after a sign-out wiped it.
+    PENDING_WRITES.clear();
     if (typeof window !== 'undefined') {
       for (const store of [window.sessionStorage, window.localStorage]) {
         try {

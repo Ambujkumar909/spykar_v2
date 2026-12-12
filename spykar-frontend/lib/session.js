@@ -16,6 +16,7 @@
 //    user to where they were after signing in.
 import axios from 'axios';
 import Cookies from 'js-cookie';
+import { clearCached } from './dashboardCache';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 const ACCESS = 'accessToken';
@@ -118,6 +119,10 @@ function backgroundRefresh() {
 function clearLocal() {
   Cookies.remove(ACCESS); Cookies.remove(LEGACY_REFRESH);
   try { localStorage.removeItem(USER_KEY); } catch { /* */ }
+  // Business data cached for instant paint (sales, network, overview, filter
+  // lists) must not outlive the session on this device: a shared PC or a
+  // deactivated user could otherwise still read it from browser storage.
+  clearCached();
   clearTimeout(timer);
 }
 export function endSession(code = 'SESSION_INVALID', { notify = true } = {}) {

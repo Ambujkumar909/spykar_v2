@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { authService } from '../lib/services';
 import { applySession, startSessionEngine, hasSessionHint, endSession, announceLogin, markActivity } from './session';
+import { clearCached } from './dashboardCache';
 
 const AuthContext = createContext(null);
 
@@ -39,6 +40,7 @@ export function AuthProvider({ children }) {
     // token / cached profile / a pre-cookie refresh token are the hints.)
     if (!hasSessionHint()) {
       writeCachedUser(null);
+      clearCached();                      // no session here → no cached business data either
       setLoading(false);
       return;
     }
