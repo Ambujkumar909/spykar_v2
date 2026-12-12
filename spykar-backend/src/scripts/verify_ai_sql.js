@@ -41,6 +41,9 @@ const err = async (fn) => { try { await fn(); return null; } catch (e) { return 
     ['users table', 'SELECT email, password_hash FROM users'],
     ['quoted/qualified users', 'SELECT * FROM public."users"'],
     ['refresh tokens', 'SELECT * FROM refresh_tokens'],
+    ['sessions (IPs, browsers)', 'SELECT ip, user_agent FROM auth_sessions'],
+    ['licence keys', 'SELECT token FROM license_keys'],
+    ['licence clock', 'SELECT * FROM license_clock'],
     ['unicode-escaped identifier', 'SELECT * FROM U&"\\0075sers"'],
     ['second statement', 'SELECT 1; SET statement_timeout = 0'],
     ['pg_terminate_backend', 'SELECT pg_terminate_backend(123)'],
@@ -53,6 +56,10 @@ const err = async (fn) => { try { await fn(); return null; } catch (e) { return 
   // the runtime boundary, even if the gate were bypassed
   let e = await err(() => runSqlWithTimeout('SELECT password_hash FROM users', 5000));
   ok(/permission denied/.test(e?.message || ''), `restricted role: users unreadable at the DB level (${e?.message})`);
+  for (const t of ['auth_sessions', 'license_keys', 'license_clock']) {
+    e = await err(() => runSqlWithTimeout(`SELECT * FROM ${t}`, 5000));
+    ok(/permission denied/.test(e?.message || ''), `restricted role: ${t} unreadable at the DB level (${e?.message})`);
+  }
   e = await err(() => runSqlWithTimeout('SELECT 1) q; SELECT (1', 5000));
   ok(e && !/^$/.test(e.message), `multi-statement impossible (${e?.message})`);
   e = await err(() => runSqlWithTimeout("SELECT setval('_migrations_id_seq', 1)", 5000));

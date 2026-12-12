@@ -111,7 +111,7 @@ const FORBIDDEN_SQL = /\b(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|GRANT|REVOKE|
 // touch. Defence in depth: the real boundary is runSqlWithTimeout (read-only
 // transaction, server-side timeout, single statement, restricted role).
 // U& (unicode-escaped identifiers) is refused so a name can't be disguised.
-const FORBIDDEN_OBJECTS = /\b(users|refresh_tokens|ai_query_log|_migrations|pg_authid|pg_shadow|pg_user|pg_roles|pg_stat_activity|pg_sleep\w*|pg_terminate_backend|pg_cancel_backend|pg_\w*advisory\w*|pg_read\w*|pg_ls_\w*|pg_stat_file|lo_\w+|dblink\w*|set_config|pg_reload_conf|pg_rotate_logfile|pg_notify)\b|U&/i;
+const FORBIDDEN_OBJECTS = /\b(users|refresh_tokens|auth_sessions|license_keys|license_clock|ai_query_log|_migrations|pg_authid|pg_shadow|pg_user|pg_roles|pg_stat_activity|pg_sleep\w*|pg_terminate_backend|pg_cancel_backend|pg_\w*advisory\w*|pg_read\w*|pg_ls_\w*|pg_stat_file|lo_\w+|dblink\w*|set_config|pg_reload_conf|pg_rotate_logfile|pg_notify)\b|U&/i;
 const PROMPT_INJECTION = /(ignore (all |the )?(previous|above|prior)|disregard (all |the )?(previous|prior)|system prompt|you are now|forget (your|all)|reveal your prompt|print your instructions)/i;
 
 // ─── Normalization & hashing ─────────────────────────────────────────────────
