@@ -1238,7 +1238,6 @@ psql -c "SELECT created_at, LEFT(question,60), row_count, duration_ms
 - `spykar-frontend/`: `components/layout/Header.js`, `lib/dashboardCache.js`, `pages/sales.js`
 
 **Untracked:**
-- `spykar-backend/call_sales_api.js`, `check_active_days.js`, `test_controller.js` (ad-hoc scripts)
 - `spykar-backend/src/database/migrations/010_etl_staging_tables.sql`
 
 **Recent commits:**

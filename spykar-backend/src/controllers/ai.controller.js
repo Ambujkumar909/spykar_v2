@@ -1418,5 +1418,4 @@ module.exports = {
   getSuggestedQueries,
   getHistory,
   clearMemory,
-  _internal: { safeAiSql, runSqlWithTimeout },   // src/scripts/verify_ai_sql.js
 };

@@ -8,8 +8,6 @@
 // stay integers far below 2^53), grouped with the very rules of the rollups
 // (salesRollup.js): SALE − RETURN, sale_value, |qty| × MRP, active stores and
 // active SKUs, the day = moved_at::date on the same connection pool.
-// verify_war_room.js / stress_war_room.js check it cell by cell against the
-// raw lines.
 //
 // Life cycle: load() in the background (start-up, and after every sync via
 // the cache invalidator); the new arrays swap in only when complete. While

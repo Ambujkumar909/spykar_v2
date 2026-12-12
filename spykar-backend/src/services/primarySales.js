@@ -80,9 +80,7 @@ function m3Config() {
 
 // Connect to M3 with retry — the VPN link can blip. A transient connect failure
 // should never fail a sync/reconcile outright; retry with backoff first.
-// `connectM3` is the indirection every public entry point uses, so the
-// verification harness (src/scripts/verify_primary_sales.js) can substitute a
-// fake M3 and drive the whole pipeline end-to-end without the VPN.
+// `connectM3` is the single M3 connection entry point every public function uses.
 let connectM3 = m3Connect;
 async function m3Connect() {
   const tries = parseInt(process.env.M3_CONNECT_RETRIES) || 4;
@@ -1111,8 +1109,4 @@ module.exports = {
   runWarehouses, runBackfill, runDelta, reconcile, remap,
   rebuildRollup, rebuildRollupForDates, refreshRollupFromDirty, rebuildStock, refreshStock,
   buildLookupMaps, FEED,
-  _internal: {   // for the offline verification harness (no M3)
-    mergeStaged, rollupSelect, whRollupSelect, selectSql,
-    setM3Connect(fn) { connectM3 = fn || m3Connect; },
-  },
 };
